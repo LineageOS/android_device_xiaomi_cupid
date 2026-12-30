@@ -34,6 +34,9 @@ namespace_imports = [
 
 blob_fixups: blob_fixups_user_type = {
     'vendor/etc/acdbdata/waipio_mtp/Forte_elus_acdb_cal.acdb': dolby_speaker_tuning_fixup(),
+    'vendor/etc/camera/camxoverridesettings.txt': blob_fixup().regex_replace(
+        'FDAlgorithmShiftThreshold=0x4', 'FDAlgorithmShiftThreshold=0x0'
+    ),
     (
         'vendor/etc/camera/cupid_enhance_motiontuning.xml',
         'vendor/etc/camera/cupid_motiontuning.xml',
